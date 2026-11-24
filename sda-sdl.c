@@ -441,7 +441,36 @@ void sda_sim_loop() {
       && (mouse_y > 650) && (mouse_y < 733)) {
       if (svpSGlobal.touchType == EV_PRESSED) {
         if(info_window_enabled == 0) {
-          SDL_CreateWindowAndRenderer(INFO_WIDTH, INFO_HEIGHT, 0, &window2, &gRenderer2);
+          int windowMouseX, windowMouseY;
+          SDL_GetGlobalMouseState(&windowMouseX, &windowMouseY);
+
+          SDL_Point mousePoint = { windowMouseX, windowMouseY };
+          int displayIndex = SDL_GetPointDisplayIndex(&mousePoint);
+
+          if (displayIndex < 0) {
+              displayIndex = 0;
+          }
+          window2 = SDL_CreateWindow(
+              "",
+              SDL_WINDOWPOS_CENTERED_DISPLAY(displayIndex),
+              SDL_WINDOWPOS_CENTERED_DISPLAY(displayIndex),
+              INFO_WIDTH,
+              INFO_HEIGHT,
+              SDL_WINDOW_SHOWN
+          );
+
+          if (window2 == NULL) {
+              SDL_Log("Window creation failed: %s", SDL_GetError());
+              return -1; 
+          }
+
+          gRenderer2 = SDL_CreateRenderer(window2, -1, SDL_RENDERER_ACCELERATED);
+
+          if (gRenderer2 == NULL) {
+              SDL_Log("Renderer creation failed: %s", SDL_GetError());
+              SDL_DestroyWindow(window2);
+              return -1;
+          }
           fb_clear((uint16_t * )info_fb, INFO_WIDTH, INFO_HEIGHT);
           SDL_SetRenderDrawColor(gRenderer2, 0, 0, 0, 0xFF);
           SDL_RenderClear(gRenderer2);

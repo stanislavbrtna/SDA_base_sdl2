@@ -67,12 +67,15 @@ void sda_base_media_stop() {
   sdl_stop_wav();
 }
 
+uint8_t sim_battery_measured;
+float   sim_batt_voltage;
+
 uint8_t sda_is_battery_measured() {
-  return 0;
+  return sim_battery_measured;
 }
 
 float sda_get_battery_voltage() {
-  return 0;
+  return sim_batt_voltage;
 }
 
 
