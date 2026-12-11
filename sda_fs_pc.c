@@ -96,7 +96,12 @@ uint8_t svp_fread(svp_file *fp, void *target, uint32_t size) {
   if(fread(target, size, 1, fp->fPointer) == 0) {
     //printf("fread error! (2)\n");
   }
+
   return 0;
+}
+
+uint32_t svp_fread_s(svp_file *fp, void *target, uint32_t size) {
+  return fread(target, 1, size, fp->fPointer);
 }
 
 void svp_fwrite_u8(svp_file *fp, uint8_t val) {
