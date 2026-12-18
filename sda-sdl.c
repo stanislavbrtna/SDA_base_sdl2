@@ -586,11 +586,11 @@ void sda_set_perf_mode(sdaPwrModeType mode) {
   svpSGlobal.pwrClockScalingMode = mode;
 }
 
-void svp_beep() {
+void svp_beep(uint8_t mediaType) {
   if (svpSGlobal.mute == 1) 
     return;
 
-  printf("DBG: beep\n");
+  printf("DBG: beep (type: %u)\n", mediaType);
   beep_cnt = svpSGlobal.uptimeMs + beep_t;
   SDL_PauseAudioDevice(audio_device_id, 0);
   return;
@@ -669,13 +669,15 @@ void sdl_stop_wav() {
   audioPausedFlag = 1;
 }
 
+extern uint32_t currentMedia;
+
 void updatePlaybacktime() {
   if(!audioPausedFlag && svpSGlobal.uptime - playStart > playbackPos && playbackPos < mediaDuration) {
     playbackPos = svpSGlobal.uptime - playStart;
   
     if(playbackPos >= mediaDuration) {
       playbackPos = mediaDuration;
-      sda_media_finished_cb();
+      sda_media_finished_cb(currentMedia);
     }
   }
 }

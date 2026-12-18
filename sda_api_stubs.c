@@ -53,7 +53,15 @@ void svp_set_volume(uint16_t val) {
   return;
 }
 
-void sda_base_media_play(uint8_t* fname) {
+
+uint32_t currentMedia;
+
+void sda_base_media_play(uint8_t* fname, uint32_t mediaId) {
+
+  if (currentMedia) {
+    sda_media_abort_cb(currentMedia);
+  }
+
   if(sda_validate_extension(fname, "wav")) {
     sdl_play_wav(fname);
   } else if(sda_validate_extension(fname, "mp3")) {
@@ -61,9 +69,12 @@ void sda_base_media_play(uint8_t* fname) {
   } else {
     printf("%s: playback failed, unknown media type: %s\n", __FUNCTION__, fname);
   }
+
+  currentMedia = mediaId;
+  printf("%s: playing: id: %u\n", __FUNCTION__, mediaId);
 }
 
-void sda_base_media_stop() {
+void sda_base_media_stop(uint32_t mediaId) {
   sdl_stop_wav();
 }
 

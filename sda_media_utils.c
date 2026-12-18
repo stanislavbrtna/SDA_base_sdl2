@@ -104,7 +104,7 @@ uint32_t sda_base_media_getDuration(uint8_t* fname) {
   return 0;
 }
 
-uint8_t sda_base_media_seek(uint32_t seek_s) {
+uint8_t sda_base_media_seek(uint32_t seek_s, uint32_t mediaId) {
   printf("%s: seek to: %us\n", __FUNCTION__, seek_s);
   return 0;
 }
@@ -112,7 +112,7 @@ uint8_t sda_base_media_seek(uint32_t seek_s) {
 extern uint32_t playbackPos;
 extern uint32_t playStart;
 
-uint32_t sda_base_media_getPos() {
+uint32_t sda_base_media_getPos(uint32_t mediaId) {
   if (playStart == 0) return 0; 
   return playbackPos;
 }
@@ -145,6 +145,6 @@ uint32_t sda_base_media_getBitRate(uint8_t* fname) {
   return 0;
 }
 
-void sda_base_media_pause(uint8_t pause_on) {
+void sda_base_media_pause(uint8_t pause_on, uint32_t mediaId) {
   sdl_pause_wav(pause_on);
 }
