@@ -228,6 +228,7 @@ uint16_t info_window_os_triggers() {
   static uint16_t procinfo_btn;
   static uint16_t batt_bar;
   static uint16_t batt_chrg;
+  static uint16_t jack;
   static uint16_t dbg_draw_btn;
 
   if (!init) {
@@ -247,6 +248,10 @@ uint16_t info_window_os_triggers() {
     line++;
 
     dbg_draw_btn = gr2_add_checkbox(0, line, 5, 1, "DrawDebug", scr, &c_info);
+    line++;
+
+    jack = gr2_add_checkbox(0, line, 5, 1, "Jack inserted", scr, &c_info);
+    line++;
 
     init = 1;
     return scr;
@@ -269,6 +274,14 @@ uint16_t info_window_os_triggers() {
     printf("New voltage: %f\n", sim_batt_voltage);
   }
   gr2_clear_event(batt_bar, &c_info);
+
+  if (gr2_clicked(jack, &c_info)) {
+    if (gr2_get_value(jack, &c_info)) {
+      svpSGlobal.outputPCM = HEADPHONES;
+    } else {
+      svpSGlobal.outputPCM = SPEAKER;
+    }
+  }
 
   if (gr2_clicked(batt_chrg, &c_info)) {
     if (gr2_get_value(batt_chrg, &c_info)) {
